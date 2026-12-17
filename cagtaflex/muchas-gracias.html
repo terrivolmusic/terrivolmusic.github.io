@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAGTA FLEX - MUCHAS GRACIAS | Official Release</title>
-    <meta name="description" content="Descarga el audio oficial 'MUCHAS GRACIAS' de Cagta Flex. Calidad estudio WAV+MP3. Visualizador disponible. Terrivol Music.">
+    <meta name="description" content="Descarga el audio oficial 'MUCHAS GRACIAS' de Cagta Flex. Calidad estudio WAV+MP3. Disponible en Spotify, Apple Music, Deezer y Qobuz. Terrivol Music.">
     
     <!-- Fuentes Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,9 +17,15 @@
             --purple-light: #9d4edd;
             --neon-pink: #FF00FF;
             --gold: #ffd700;
-            --bg-black: #050508; /* Negro profundo */
+            --bg-black: #050508; 
             --text-white: #ffffff;
             --glass-border: rgba(255, 255, 255, 0.1);
+            
+            /* Colores específicos de plataformas */
+            --spotify-green: #1DB954;
+            --apple-red: #FA243C;
+            --deezer-purple: #A238FF;
+            --qobuz-blue: #00E3F2;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -45,11 +51,11 @@
         .container {
             width: 100%;
             max-width: 900px; 
-            margin: 0 auto; /* CENTRA HORIZONTALMENTE DE FORMA SEGURA */
+            margin: 0 auto; 
             padding: 2rem 1rem;
             display: flex;
             flex-direction: column;
-            align-items: center; /* Centra los hijos internamente */
+            align-items: center; 
             gap: 3rem;
             position: relative;
             z-index: 1;
@@ -84,11 +90,11 @@
             text-transform: uppercase;
         }
 
-        /* --- PORTADA OFICIAL (HERO IMAGE) - CUADRADO PERFECTO FORZADO --- */
+        /* --- PORTADA OFICIAL (HERO IMAGE) --- */
         .album-cover-hero {
             width: 100%;
-            max-width: 500px; /* Tamaño fijo para controlar proporción */
-            aspect-ratio: 1 / 1; /* FUERZA CUADRADO PERFECTO */
+            max-width: 500px; 
+            aspect-ratio: 1 / 1; 
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 0 40px rgba(123, 44, 191, 0.4), 
@@ -96,8 +102,8 @@
             transition: transform 0.5s ease, box-shadow 0.5s ease;
             animation: floatCard 6s infinite ease-in-out;
             background: #111; 
-            display: grid; /* Usa Grid para centrar perfectamente */
-            place-items: center; /* Centra horizontal Y verticalmente */
+            display: grid; 
+            place-items: center; 
         }
 
         .album-cover-hero:hover {
@@ -108,12 +114,12 @@
         .album-cover-hero img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Recorta bordes si es necesario para llenar el cuadro */
+            object-fit: cover; 
             object-position: center;
             display: block;
         }
 
-        /* --- VIDEO PLAYER (AUTOPLAY + DESBLOQUEO AUDIO) --- */
+        /* --- VIDEO PLAYER --- */
         .video-wrapper {
             position: relative;
             width: 100%;
@@ -132,7 +138,6 @@
             border: none;
         }
 
-        /* BOTÓN ACTIVAR SONIDO (Overlay) */
         .audio-unlock-btn {
             position: absolute;
             bottom: 20px;
@@ -279,7 +284,7 @@
             gap: 5px;
         }
 
-        /* --- STREAMING SECTION --- */
+        /* --- SECCIÓN STREAMING MULTIPLATAFORMA (NUEVO) --- */
         .streaming-section {
             width: 100%;
             max-width: 800px;
@@ -294,16 +299,60 @@
             font-size: 1.5rem;
             text-transform: uppercase;
             color: var(--purple-main);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             text-align: center;
             letter-spacing: 2px;
         }
 
-        .spotify-container {
-            border-radius: 12px;
-            overflow: hidden;
+        /* Cuadrícula de Botones de Streaming */
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .platform-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1.2rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(5px);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-5px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border: 1px solid var(--glass-border);
+            border-color: currentColor;
+        }
+
+        /* Estilos específicos por plataforma */
+        .btn-spotify { color: var(--spotify-green); }
+        .btn-spotify:hover { background: rgba(29, 185, 84, 0.1); box-shadow: 0 10px 30px rgba(29, 185, 84, 0.2); }
+        
+        .btn-apple { color: var(--apple-red); }
+        .btn-apple:hover { background: rgba(250, 36, 60, 0.1); box-shadow: 0 10px 30px rgba(250, 36, 60, 0.2); }
+        
+        .btn-deezer { color: var(--deezer-purple); }
+        .btn-deezer:hover { background: rgba(162, 56, 255, 0.1); box-shadow: 0 10px 30px rgba(162, 56, 255, 0.2); }
+        
+        .btn-qobuz { color: var(--qobuz-blue); }
+        .btn-qobuz:hover { background: rgba(0, 227, 242, 0.1); box-shadow: 0 10px 30px rgba(0, 227, 242, 0.2); }
+
+        /* Iconos SVG simples dentro de los botones */
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
         }
 
         /* --- SUSCRIPCIÓN A LA FAMILIA --- */
@@ -470,6 +519,7 @@
             .booking-section { padding: 1.5rem; }
             .contact-info { gap: 1rem; }
             .subscribe-form { flex-direction: column; }
+            .platforms-grid { grid-template-columns: 1fr 1fr; } /* 2 columnas en móvil */
             
             /* Ajuste móvil para botón de sonido */
             .audio-unlock-btn {
@@ -494,14 +544,13 @@
         <p class="track-name">MUCHAS GRACIAS • OFFICIAL RELEASE</p>
     </header>
 
-    <!-- PORTADA OFICIAL GRANDE (CUADRADO PERFECTO FORZADO CON GRID) -->
+    <!-- PORTADA OFICIAL GRANDE -->
     <div class="album-cover-hero">
         <img src="/img/Muchas%20Gracias%20Cover%20ART-upscaled.png" alt="Cover Oficial Muchas Gracias">
     </div>
 
     <!-- VIDEO AUTOPLAY + SISTEMA DESBLOQUEO AUDIO -->
     <div class="video-wrapper">
-        <!-- ID del video extraído de tu link: hAcsXgzk4WQ -->
         <iframe id="yt-player" 
             src="https://www.youtube.com/embed/hAcsXgzk4WQ?enablejsapi=1&origin=https://terrivolmusic.github.io" 
             title="Cagta Flex - Muchas Gracias Official Visualizer" 
@@ -510,7 +559,6 @@
             allowfullscreen>
         </iframe>
         
-        <!-- BOTÓN PARA ACTIVAR SONIDO MANUALMENTE -->
         <button class="audio-unlock-btn" id="unlockBtn">
             🔊 Activar Sonido
         </button>
@@ -540,11 +588,33 @@
         </div>
     </div>
 
-    <!-- SPOTIFY EMBED INTEGRADO -->
+    <!-- SECCIÓN STREAMING MULTIPLATAFORMA (ACTUALIZADA) -->
     <section class="streaming-section">
         <h2 class="section-label">Escucha en Streaming</h2>
-        <div class="spotify-container">
-            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/0dcLIc7oWBpMa6zgQQUJDK?utm_source=generator&si=4722be0254f840a8" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div class="platforms-grid">
+            <!-- Spotify -->
+            <a href="https://open.spotify.com/intl-es/album/0dcLIc7oWBpMa6zgQQUJDK" target="_blank" class="platform-btn btn-spotify">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.8 17.4c-.2.4-.6.6-1 .4-2.8-1.7-6.4-2.1-10.6-1.1-.5.1-.9-.2-1-.7-.1-.5.2-.9.7-1 4.5-1 8.4-.5 11.5 1.3.4.2.6.6.4 1zm1.5-3.3c-.3.5-.7.7-1.2.5-3.2-2-8.1-2.5-12.3-1.3-.6.2-1.2-.2-1.4-.8-.2-.6.2-1.2.8-1.4 4.7-1.4 10.1-.8 13.7 1.5.5.3.7.7.4 1zm.2-3.4c-3.9-2.3-10.3-2.5-14.1-1.4-.7.2-1.4-.2-1.6-.9-.2-.7.2-1.4.9-1.6 4.3-1.3 11.3-1.1 15.8 1.6.6.4.8 1.1.4 1.7-.3.5-1 .7-1.4.6z"/></svg>
+                Spotify
+            </a>
+
+            <!-- Apple Music -->
+            <a href="https://music.apple.com/co/artist/cagta-flex/1177202182" target="_blank" class="platform-btn btn-apple">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18.7 19.5c-.8 1.3-1.6 2.5-3.1 2.5-1.4 0-1.8-.9-3.4-.9s-2.1.9-3.4.9c-1.5 0-2.4-1.3-3.2-2.6-1.5-2.6-2.7-7.2-1.1-10.4 1-2 2.8-3.2 4.6-3.2 1.5 0 2.5.9 3.4.9 1 0 2.1-.9 3.6-.9 1.5 0 3 .8 4 2.2-3.1 1.8-2.6 6.5.5 8.3-.6 1.3-1.4 2.5-2.9 2.5zM14.6 3.5c.7-.9 1.2-2.1 1.1-3.3-1.1.1-2.4.7-3.2 1.6-.7.8-1.2 2-1.1 3.2 1.2.1 2.5-.6 3.2-1.5z"/></svg>
+                Apple Music
+            </a>
+
+            <!-- Deezer -->
+            <a href="https://www.deezer.com/mx/album/1111613972" target="_blank" class="platform-btn btn-deezer">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M2 12h2v2H2v-2zm4-4h2v6H6V8zm4-4h2v10h-2V4zm4 4h2v6h-2V8zm4-4h2v10h-2V4z"/></svg>
+                Deezer
+            </a>
+
+            <!-- Qobuz -->
+            <a href="https://www.qobuz.com/ca-en/album/muchas-gracias-cagta-flex/hnovow8riffxj" target="_blank" class="platform-btn btn-qobuz">
+                <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2"/></svg>
+                Qobuz
+            </a>
         </div>
     </section>
 
@@ -585,7 +655,7 @@
 </footer>
 
 <script>
-    // SCRIPT PARA ANIMACIÓN DE PARTÍCULAS NEÓN (MEJORADO)
+    // SCRIPT PARA ANIMACIÓN DE PARTÍCULAS NEÓN
     const canvas = document.getElementById('cloud-canvas');
     const ctx = canvas.getContext('2d');
     
@@ -606,7 +676,6 @@
             this.size = Math.random() * 4 + 1; 
             this.speedX = Math.random() * 0.8 - 0.4;
             this.speedY = Math.random() * 0.8 - 0.4;
-            // Colores Neón Aleatorios (Morado, Rosa, Azul Eléctrico)
             const colors = ['rgba(157, 78, 221,', 'rgba(255, 0, 255,', 'rgba(75, 0, 130,'];
             const baseColor = colors[Math.floor(Math.random() * colors.length)];
             this.color = `${baseColor}${Math.random() * 0.5 + 0.2})`; 
@@ -662,7 +731,6 @@
     const unlockBtn = document.getElementById('unlockBtn');
     const ytPlayerFrame = document.getElementById('yt-player');
 
-    // Función auxiliar para enviar comandos postMessage al iframe de YouTube
     function sendCommandToYouTube(command) {
         if (!ytPlayerFrame || !ytPlayerFrame.contentWindow) return;
         ytPlayerFrame.contentWindow.postMessage(JSON.stringify({
@@ -672,26 +740,17 @@
         }), '*');
     }
 
-    // Al cargar la página, intentamos reproducir MUTED (silenciado)
     window.addEventListener('load', () => {
         setTimeout(() => {
-            // Comando Play (se ejecutará silenciado debido a políticas del navegador)
             sendCommandToYouTube({ name: 'playVideo' });
-            // Comando Mute (garantiza que inicie sin sonido hasta interacción humana)
             sendCommandToYouTube({ name: 'mute' });
-        }, 1000); // Pequeño delay para asegurar carga del player
+        }, 1000);
     });
 
-    // Evento Click en el botón "Activar Sonido"
     unlockBtn.addEventListener('click', () => {
-        // Desmutear el video (esto requiere interacción directa del usuario, cumpliendo normativa)
         sendCommandToYouTube({ name: 'unMute' });
-        // Asegurar que esté reproduciendo
         sendCommandToYouTube({ name: 'playVideo' });
-        
-        // Ocultar el botón tras activarlo
         unlockBtn.classList.add('hidden');
-        
         console.log("Audio activado manualmente por el usuario.");
     });
 
