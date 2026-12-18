@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAGTA FLEX - AKY YO | Official Release</title>
-    <meta name="description" content="Descarga el audio oficial 'AKY YO' de Cagta Flex. Calidad estudio WAV+MP3. Disponible en Spotify, Apple Music, Deezer y Qobuz. Terrivol Music.">
+    <title>CAGTA FLEX - AKY YO | Official Master Release</title>
+    <meta name="description" content="Descarga el audio oficial 'AKY YO' de Cagta Flex. Calidad Estudio WAV+MP3. Disponible en Spotify, Apple Music, Deezer y Qobuz. Terrivol Music.">
     
     <!-- Fuentes Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,14 @@
     
     <style>
         :root {
-            --red-main: #FF0000; /* Rojo Sangre Intenso */
-            --red-dark: #8B0000; /* Rojo Oscuro Sombra */
-            --gold-accent: #FFD700; /* Dorado Lujo */
-            --silver-chrome: #E0E0E0; /* Plata Cromo */
+            --red-main: #FF0000; 
+            --red-glow: rgba(255, 0, 0, 0.6);
+            --red-dark: #8B0000; 
+            --gold-accent: #FFD700; 
+            --silver-chrome: #E0E0E0; 
             --bg-black: #050508; 
             --text-white: #ffffff;
-            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.15);
             
             /* Colores específicos de plataformas */
             --spotify-green: #1DB954;
@@ -38,13 +39,13 @@
             position: relative;
         }
 
-        /* --- CANVAS BACKGROUND ANIMATION (PARTÍCULAS NEÓN ROJAS) --- */
+        /* --- CANVAS BACKGROUND ANIMATION (PARTÍCULAS KINETIC FOOTBALL) --- */
         #kinetic-canvas {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             z-index: -1;
             pointer-events: none;
-            opacity: 0.6; 
+            opacity: 0.7; 
         }
 
         /* --- CONTENEDOR PRINCIPAL --- */
@@ -80,6 +81,21 @@
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.6)); 
             margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        /* Efecto Glitch Sutil en Título */
+        h1.brand-title::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 2px;
+            text-shadow: -1px 0 var(--red-main);
+            top: 0;
+            color: white;
+            background: black;
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0);
+            animation: noise-anim 3s infinite linear alternate-reverse;
         }
 
         p.track-name {
@@ -90,7 +106,7 @@
             text-transform: uppercase;
         }
 
-        /* --- PORTADA OFICIAL (HERO IMAGE) --- */
+        /* --- PORTADA OFICIAL (HERO IMAGE) CON EFECTO IMPACTO --- */
         .album-cover-hero {
             width: 100%;
             max-width: 500px; 
@@ -104,11 +120,32 @@
             background: #111; 
             display: grid; 
             place-items: center; 
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Onda Expansiva (Shockwave) al Hover */
+        .album-cover-hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: radial-gradient(circle, rgba(255,0,0,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 2;
+        }
+
+        .album-cover-hero:hover::before {
+            width: 120%; height: 120%;
+            opacity: 1;
         }
 
         .album-cover-hero:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 60px rgba(255, 0, 0, 0.6);
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.8);
         }
 
         .album-cover-hero img {
@@ -117,6 +154,8 @@
             object-fit: cover; 
             object-position: center;
             display: block;
+            z-index: 1;
+            position: relative;
         }
 
         /* --- VIDEO PLAYER TABS (NUEVO SISTEMA DOBLE VIDEO) --- */
@@ -128,6 +167,7 @@
             border-radius: 20px;
             padding: 1.5rem;
             backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
         .tab-buttons {
@@ -149,6 +189,21 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
         }
 
         .tab-btn.active, .tab-btn:hover {
@@ -213,7 +268,7 @@
             display: none;
         }
 
-        /* --- TARJETA DE VENTA (CTA MAIN) --- */
+        /* --- TARJETA DE VENTA (CTA MAIN) - PRECIO $22.00 --- */
         .sales-card {
             background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,0,0,0.1));
             backdrop-filter: blur(12px);
@@ -228,6 +283,7 @@
             position: relative;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             animation: floatCard 6s infinite ease-in-out;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
         }
 
         .sales-card:hover {
@@ -371,6 +427,21 @@
             border: 1px solid rgba(255,255,255,0.1);
             background: rgba(255,255,255,0.03);
             backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        /* Efecto Pulso en Hover */
+        .platform-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 16px;
+            box-shadow: 0 0 0 0 currentColor;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .platform-btn:hover::before {
+            box-shadow: 0 0 15px 2px currentColor;
         }
 
         .platform-btn:hover {
@@ -381,16 +452,9 @@
 
         /* Estilos específicos por plataforma */
         .btn-spotify { color: var(--spotify-green); }
-        .btn-spotify:hover { background: rgba(29, 185, 84, 0.1); box-shadow: 0 10px 30px rgba(29, 185, 84, 0.2); }
-        
         .btn-apple { color: var(--apple-red); }
-        .btn-apple:hover { background: rgba(250, 36, 60, 0.1); box-shadow: 0 10px 30px rgba(250, 36, 60, 0.2); }
-        
         .btn-deezer { color: var(--deezer-purple); }
-        .btn-deezer:hover { background: rgba(162, 56, 255, 0.1); box-shadow: 0 10px 30px rgba(162, 56, 255, 0.2); }
-        
         .btn-qobuz { color: var(--qobuz-blue); }
-        .btn-qobuz:hover { background: rgba(0, 227, 242, 0.1); box-shadow: 0 10px 30px rgba(0, 227, 242, 0.2); }
 
         /* Iconos SVG simples dentro de los botones */
         .icon-svg {
@@ -406,6 +470,8 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             border: 1px solid var(--glass-border);
             margin-top: 1rem;
+            background: rgba(255,255,255,0.02);
+            padding: 1rem;
         }
 
         /* --- SUSCRIPCIÓN A LA FAMILIA --- */
@@ -563,6 +629,29 @@
         @keyframes scaleUp { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         @keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes noise-anim {
+            0% { clip: rect(10px, 9999px, 10px, 0); }
+            5% { clip: rect(80px, 9999px, 20px, 0); }
+            10% { clip: rect(40px, 9999px, 60px, 0); }
+            15% { clip: rect(90px, 9999px, 10px, 0); }
+            20% { clip: rect(20px, 9999px, 80px, 0); }
+            25% { clip: rect(60px, 9999px, 30px, 0); }
+            30% { clip: rect(10px, 9999px, 90px, 0); }
+            35% { clip: rect(80px, 9999px, 40px, 0); }
+            40% { clip: rect(30px, 9999px, 70px, 0); }
+            45% { clip: rect(90px, 9999px, 20px, 0); }
+            50% { clip: rect(50px, 9999px, 50px, 0); }
+            55% { clip: rect(20px, 9999px, 80px, 0); }
+            60% { clip: rect(70px, 9999px, 30px, 0); }
+            65% { clip: rect(40px, 9999px, 60px, 0); }
+            70% { clip: rect(90px, 9999px, 10px, 0); }
+            75% { clip: rect(10px, 9999px, 90px, 0); }
+            80% { clip: rect(60px, 9999px, 40px, 0); }
+            85% { clip: rect(30px, 9999px, 70px, 0); }
+            90% { clip: rect(80px, 9999px, 20px, 0); }
+            95% { clip: rect(50px, 9999px, 50px, 0); }
+            100% { clip: rect(10px, 9999px, 90px, 0); }
+        }
 
         /* RESPONSIVE MOBILE TWEAKS */
         @media (max-width: 600px) {
@@ -596,8 +685,8 @@
     
     <!-- HEADER -->
     <header>
-        <h1 class="brand-title">CAGTA FLEX</h1>
-        <p class="track-name">AKY YO • OFFICIAL RELEASE</p>
+        <h1 class="brand-title" data-text="CAGTA FLEX">CAGTA FLEX</h1>
+        <p class="track-name">AKY YO • OFFICIAL MASTER RELEASE</p>
     </header>
 
     <!-- PORTADA OFICIAL GRANDE -->
@@ -638,19 +727,19 @@
         </div>
     </div>
 
-    <!-- TARJETA DE VENTA PRINCIPAL ($9.99 AUDIO OFICIAL) -->
+    <!-- TARJETA DE VENTA PRINCIPAL ($22.00 AUDIO OFICIAL) -->
     <div class="sales-card">
-        <span class="badge-official">Audio Oficial Lossless</span>
+        <span class="badge-official">Audio Oficial Lossless Premium</span>
         
-        <div class="price-display">$9.99<span style="font-size:1rem; vertical-align:top;">USD</span></div>
+        <div class="price-display">$22.00<span style="font-size:1rem; vertical-align:top;">USD</span></div>
         
         <p style="color:#aaa; font-size:0.9rem; margin-bottom:1rem;">Soporte directo al artista independiente.<br>Sin intermediarios. Calidad de estudio pura.</p>
 
         <div class="features-grid">
-            <div class="feature-item"><span class="check-icon">✓</span> Archivo WAV Masterizado</div>
+            <div class="feature-item"><span class="check-icon">✓</span> Archivo WAV Masterizado 24-bit</div>
             <div class="feature-item"><span class="check-icon">✓</span> MP3 Alta Fidelidad (320kbps)</div>
             <div class="feature-item"><span class="check-icon">✓</span> Entrega Instantánea</div>
-            <div class="feature-item"><span class="check-icon">✓</span> Licencia Personal Uso</div>
+            <div class="feature-item"><span class="check-icon">✓</span> Licencia Personal Uso Creativo</div>
         </div>
 
         <a href="https://cagta-flex-shop.fourthwall.com/products/aky-yo-cagta-flex" target="_blank" class="btn-buy-now">
@@ -736,7 +825,7 @@
 </footer>
 
 <script>
-    // SCRIPT PARA ANIMACIÓN DE PARTÍCULAS KINETICAS (ROJO ENERGÍA)
+    // SCRIPT PARA ANIMACIÓN DE PARTÍCULAS KINETICAS (BALONES FLUYENTES)
     const canvas = document.getElementById('kinetic-canvas');
     const ctx = canvas.getContext('2d');
     
@@ -754,18 +843,25 @@
         constructor() {
             this.x = Math.random() * width;
             this.y = Math.random() * height;
-            this.size = Math.random() * 3 + 1; 
-            this.speedX = Math.random() * 1 - 0.5;
-            this.speedY = Math.random() * 1 - 0.5;
+            this.size = Math.random() * 4 + 2; 
+            this.speedX = Math.random() * 1.5 - 0.75;
+            this.speedY = Math.random() * 1.5 - 0.75;
             // Colores Rojos Intensos y Blancos Brillantes
             const colors = ['rgba(255, 0, 0,', 'rgba(255, 255, 255,', 'rgba(139, 0, 0,'];
             const baseColor = colors[Math.floor(Math.random() * colors.length)];
             this.color = `${baseColor}${Math.random() * 0.5 + 0.3})`; 
+            this.trail = []; // Para guardar historial de posiciones
         }
         
         update() {
             this.x += this.speedX;
             this.y += this.speedY;
+            
+            // Guardar posición actual para la estela
+            this.trail.push({x: this.x, y: this.y});
+            if (this.trail.length > 10) {
+                this.trail.shift(); // Mantener solo últimas 10 posiciones
+            }
             
             if (this.x > width) this.x = 0;
             if (this.x < 0) this.x = width;
@@ -774,8 +870,24 @@
         }
         
         draw() {
+            // Dibujar Estela (Trail)
+            ctx.beginPath();
+            for (let i = 0; i < this.trail.length; i++) {
+                const point = this.trail[i];
+                const alpha = (i / this.trail.length) * 0.5;
+                ctx.strokeStyle = this.color.replace(/[\d\.]+\)$/g, `${alpha})`);
+                ctx.lineWidth = this.size * (i / this.trail.length);
+                if (i === 0) {
+                    ctx.moveTo(point.x, point.y);
+                } else {
+                    ctx.lineTo(point.x, point.y);
+                }
+            }
+            ctx.stroke();
+
+            // Dibujar Núcleo (Ball)
             ctx.fillStyle = this.color;
-            ctx.shadowBlur = 15; 
+            ctx.shadowBlur = 20; 
             ctx.shadowColor = this.color;
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -786,7 +898,7 @@
     
     function initParticles() {
         particles = [];
-        for (let i = 0; i < 120; i++) { 
+        for (let i = 0; i < 80; i++) { 
             particles.push(new Particle());
         }
     }
@@ -823,9 +935,6 @@
         // Actualizar botones activos
         buttons.forEach(b => b.classList.remove('active'));
         event.target.classList.add('active');
-        
-        // Reiniciar audio si es necesario (opcional según comportamiento deseado)
-        // Aquí podrías pausar el anterior y reproducir el nuevo automáticamente
     }
 
     // SCRIPT PARA CONTROLAR EL AUDIO DE YOUTUBE API
@@ -858,4 +967,4 @@
 </script>
 
 </body>
-</html>
+</html> 
